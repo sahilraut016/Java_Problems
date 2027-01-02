@@ -1,0 +1,31 @@
+
+name: Daily Empty Commit
+
+on:
+  schedule:
+    - cron: '30 4 * * *'
+
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  daily-commit:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Configure Git
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+
+      - name: Create empty commit
+        run: |
+          git commit --allow-empty -m "Daily automated commit $(date -u +%Y-%m-%d)"
+
+      - name: Push commit
+        run: git push
