@@ -12,6 +12,8 @@ public class Circle_Area_and_Perimeter {
 		BigDecimal perimeter =  radius.multiply(new BigDecimal(2)).multiply(new BigDecimal(Math.PI));
 		System.out.println("Area Of Circle: "+area);
 		System.out.println("Perimeter Of Circle: "+perimeter);
+		sc.close();
 	}
+
 
 }
