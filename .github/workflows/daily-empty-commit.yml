@@ -28,4 +28,4 @@ jobs:
           git commit --allow-empty -m "Daily automated commit $(date -u +%Y-%m-%d)"
 
       - name: Push commit
-        run: git push
+        run: git push origin HEAD:master
